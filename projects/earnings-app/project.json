@@ -98,7 +98,7 @@
       "executor": "nx:run-commands",
       "outputs": [],
       "options": {
-        "command": "json-server db.json --watch"
+        "command": "json-server db.json --host :: --watch"
       }
     }
   }
