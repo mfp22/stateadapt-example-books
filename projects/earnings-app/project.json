@@ -20,7 +20,7 @@
           "projects/earnings-app/src/assets"
         ],
         "styles": [
-          "./node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
+          "./node_modules/@angular/material/prebuilt-themes/pink-bluegrey.css",
           "projects/earnings-app/src/styles.scss"
         ],
         "scripts": []

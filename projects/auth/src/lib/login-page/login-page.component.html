@@ -5,9 +5,13 @@
   <router-outlet *ngIf="user(); else loginForm"></router-outlet>
 
   <ng-template #loginForm>
-    <bco-login-form
-      [error]="error()"
-      (login)="login$.next($event)"
-    ></bco-login-form>
+    <div style="display: flex; justify-content: center; margin-top: 80px">
+      <mat-card style="height: fit-content">
+        <bco-login-form
+          [error]="error()"
+          (login)="login$.next($event)"
+        ></bco-login-form>
+      </mat-card>
+    </div>
   </ng-template>
 </ng-template>

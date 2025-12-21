@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { UserDropdownComponent } from './user-dropdown/user-dropdown.component';
 import { LoginFormComponent } from './login-form/login-form.component';
 import { LoginPageComponent } from './login-page/login-page.component';
+import { MatCardModule } from '@angular/material/card';
 
 @NgModule({
   imports: [
@@ -21,6 +22,7 @@ import { LoginPageComponent } from './login-page/login-page.component';
     MatButtonModule,
     MatProgressSpinnerModule,
     MatInputModule,
+    MatCardModule,
   ],
   declarations: [UserDropdownComponent, LoginFormComponent, LoginPageComponent],
   exports: [UserDropdownComponent, LoginPageComponent],
