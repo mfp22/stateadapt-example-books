@@ -9,7 +9,8 @@
       "executor": "@nrwl/angular:ng-packagr-lite",
       "outputs": ["{workspaceRoot}/dist/projects/shared-state-auth"],
       "options": {
-        "project": "projects/shared-state-auth/ng-package.json"
+        "project": "projects/shared-state-auth/ng-package.json",
+        "updateBuildableProjectDepsInPackageJson": true
       },
       "configurations": {
         "production": {
