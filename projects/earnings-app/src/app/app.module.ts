@@ -5,7 +5,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { NgModule } from '@angular/core';
+import {
+  NgModule,
+  // ɵprovideZonelessChangeDetection
+} from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
 import { AuthModule } from '@book-co/auth';
@@ -34,6 +37,7 @@ import { AuthModule } from '@book-co/auth';
     HttpClientModule,
     AuthModule,
   ],
+  // providers: [ɵprovideZonelessChangeDetection()],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
