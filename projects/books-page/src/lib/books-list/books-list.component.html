@@ -7,7 +7,7 @@
     <div class="spacer"></div>
 
     <mat-button-toggle-group
-      [value]="store.sortOrder$ | async"
+      [value]="store.sortOrder()"
       (change)="store.setSortOrder($event.value)"
       aria-label="Sort By"
     >

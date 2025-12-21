@@ -10,11 +10,11 @@ import { BooksStateService } from '@book-co/shared-state-books';
 export class BooksPageComponent {
   store = inject(BooksStateService).store;
 
-  isLoading$ = this.store.isLoading$;
-  error$ = this.store.error$;
-  books$ = this.store.booksAll$;
-  currentBook$ = this.store.activeBook$;
-  total$ = this.store.earningsTotals$;
+  isLoading = this.store.isLoading;
+  error = this.store.error;
+  booksAll = this.store.booksAll;
+  currentBook = this.store.activeBook;
+  total = this.store.earningsTotals;
 
   delete$ = BooksPageActions.deleteBook$;
   save$ = BooksPageActions.saveBook$;

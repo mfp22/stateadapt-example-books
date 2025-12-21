@@ -10,7 +10,7 @@ import { AuthStateService } from '@book-co/shared-state-auth';
 export class UserDropdownComponent {
   store = inject(AuthStateService).store;
 
-  user$ = this.store.user$;
+  user = this.store.user;
 
   logout$ = UserDropdownActions.logout$;
 }

@@ -10,9 +10,9 @@ import { AuthStateService } from '@book-co/shared-state-auth';
 export class LoginPageComponent {
   store = inject(AuthStateService).store;
 
-  gettingStatus$ = this.store.gettingStatus$;
-  user$ = this.store.user$;
-  error$ = this.store.error$;
+  gettingStatus = this.store.gettingStatus;
+  user = this.store.user;
+  error = this.store.error;
 
   login$ = LoginPageActions.login$;
 }

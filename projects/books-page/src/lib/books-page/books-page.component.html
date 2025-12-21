@@ -1,10 +1,10 @@
-<ng-container *ngIf="isLoading$ | async; else loaded">
+<ng-container *ngIf="isLoading(); else loaded">
   <div class="spinner">
     <mat-spinner [diameter]="40"></mat-spinner>
   </div>
 </ng-container>
 <ng-template #loaded>
-  <ng-container *ngIf="error$ | async as error; else books">
+  <ng-container *ngIf="error() as error; else books">
     <div class="error" data-test-id="error">
       <h2>Error</h2>
       <p>An unexpected error occurred. Please try again.</p>
@@ -14,10 +14,10 @@
   <ng-template #books>
     <div class="container">
       <div class="col-50">
-        <bco-books-total [total]="total$ | async"> </bco-books-total>
+        <bco-books-total [total]="total()"> </bco-books-total>
 
         <bco-books-list
-          [books]="books$ | async"
+          [books]="booksAll()"
           (select)="store.setActiveBookId($event.id)"
           (delete)="delete$.next($event.id)"
         ></bco-books-list>
@@ -25,7 +25,7 @@
 
       <bco-book-detail
         class="col-50"
-        [book]="currentBook$ | async"
+        [book]="currentBook()"
         (save)="save$.next($event)"
         (cancel)="store.resetActiveBookId()"
       >

@@ -1,12 +1,12 @@
-<div class="spinner" *ngIf="gettingStatus$ | async; else checkIfAuthenticated">
+<div class="spinner" *ngIf="gettingStatus(); else checkIfAuthenticated">
   <mat-spinner color="primary" [diameter]="40"></mat-spinner>
 </div>
 <ng-template #checkIfAuthenticated>
-  <router-outlet *ngIf="user$ | async; else loginForm"></router-outlet>
+  <router-outlet *ngIf="user(); else loginForm"></router-outlet>
 
   <ng-template #loginForm>
     <bco-login-form
-      [error]="error$ | async"
+      [error]="error()"
       (login)="login$.next($event)"
     ></bco-login-form>
   </ng-template>
