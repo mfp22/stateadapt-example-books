@@ -17,7 +17,7 @@
         <bco-books-total [total]="total()"> </bco-books-total>
 
         <bco-books-list
-          [books]="booksAll()"
+          [books]="booksSorted()"
           (select)="store.setActiveBookId($event.id)"
           (delete)="delete$.next($event.id)"
         ></bco-books-list>

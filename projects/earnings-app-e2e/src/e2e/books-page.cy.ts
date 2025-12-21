@@ -31,6 +31,38 @@ describe('Books Page', () => {
 
   const getBookList = () => findId('book-', '^');
 
+  it('should obey sort settings', () => {
+    getBookList().should('have.length', 2);
+
+    // Default sort: name ascending
+    getBookList().then((items) => {
+      expect(items[0]).to.contain.text('Book 1');
+      expect(items[1]).to.contain.text('Book 2');
+    });
+
+    // Change to name descending
+    cy.get('bco-books-page')
+      .find('[aria-label="Sort Order"]')
+      .find('[value="dsc"]')
+      .click();
+
+    getBookList().then((items) => {
+      expect(items[0]).to.contain.text('Book 2');
+      expect(items[1]).to.contain.text('Book 1');
+    });
+
+    // Change to earnings descending
+    cy.get('bco-books-page')
+      .find('[aria-label="Sort By"]')
+      .find('[value="earnings"]')
+      .click();
+
+    getBookList().then((items) => {
+      expect(items[0]).to.contain.text('Book 1');
+      expect(items[1]).to.contain.text('Book 2');
+    });
+  });
+
   it('should let you perform CRUD operations on books ', () => {
     getBookList().should('have.length', 2);
 

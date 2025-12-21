@@ -1,6 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { BooksPageActions } from '@book-co/books-page/actions';
+import { sortBooks } from '@book-co/shared-models';
 import { BooksStateService } from '@book-co/shared-state-books';
+import { BooksListStateService } from '../books-list/books-list.store';
 
 @Component({
   selector: 'bco-books-page',
@@ -15,6 +17,16 @@ export class BooksPageComponent {
   booksAll = this.store.booksAll;
   currentBook = this.store.activeBook;
   total = this.store.earningsTotals;
+
+  booksList = inject(BooksListStateService).store;
+
+  booksSorted = computed(() =>
+    sortBooks(
+      this.booksList.sortOrder(),
+      this.booksList.sortProp(),
+      this.booksAll()
+    )
+  );
 
   delete$ = BooksPageActions.deleteBook$;
   save$ = BooksPageActions.saveBook$;

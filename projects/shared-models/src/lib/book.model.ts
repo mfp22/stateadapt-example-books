@@ -29,10 +29,10 @@ export function sortBooks(
   const direction = order === 'asc' ? 1 : -1;
 
   if (prop === 'name') {
-    return books.sort((a, b) => direction * a.name.localeCompare(b.name));
+    return [...books].sort((a, b) => direction * a.name.localeCompare(b.name));
   }
 
-  return books.sort((a, b) => {
-    return direction * (parseFloat(b.earnings) - parseFloat(a.earnings));
+  return [...books].sort((a, b) => {
+    return direction * (parseFloat(a.earnings) - parseFloat(b.earnings));
   });
 }
