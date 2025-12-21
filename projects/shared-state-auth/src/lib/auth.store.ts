@@ -6,11 +6,7 @@ import { UserModel } from '@book-co/shared-models';
 import { LoginPageActions, UserDropdownActions } from '@book-co/auth/actions';
 import { AuthService } from '@book-co/shared-services';
 import { concatMap, tap } from 'rxjs/operators';
-import {
-  splitRequestSources,
-  toRequestSource,
-  toSource,
-} from '@state-adapt/rxjs';
+import { splitRequestSources, toRequestSource, type } from '@state-adapt/rxjs';
 
 export interface State {
   gettingStatus: boolean;
@@ -60,19 +56,16 @@ export class AuthStateService {
     sources: () => {
       const auth = inject(AuthService);
 
-      const user$ = auth.getStatus().pipe(toSource('user$')); // https://state-adapt.github.io/docs/rxjs#tosource
+      const user$ = auth.getStatus().pipe(type('user$'));
 
       const login$ = LoginPageActions.login$.pipe(
-        concatMap(({ payload }) =>
-          auth.login(payload.username, payload.password)
-        ),
+        concatMap((payload) => auth.login(payload.username, payload.password)),
         toRequestSource('auth') // https://state-adapt.github.io/docs/rxjs#torequestsource
       );
       const loginRequest = splitRequestSources('auth', login$); // https://state-adapt.github.io/docs/rxjs#splitrequestsources
 
       const logoutSuccess$ = UserDropdownActions.logout$.pipe(
-        tap(() => auth.logout()),
-        toSource('logoutSuccess$') // https://state-adapt.github.io/docs/rxjs#tosource
+        tap(() => auth.logout())
       );
 
       return {

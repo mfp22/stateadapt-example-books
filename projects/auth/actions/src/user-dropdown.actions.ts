@@ -1,4 +1,4 @@
-import { Source } from '@state-adapt/rxjs';
+import { source } from '@state-adapt/rxjs';
 
 // https://state-adapt.github.io/docs/rxjs#source
-export const logout$ = new Source<void>('logout$');
+export const logout$ = source('logout$');

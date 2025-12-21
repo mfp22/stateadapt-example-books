@@ -7,7 +7,6 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { defaultStoreProvider } from '@state-adapt/angular';
 import { AppComponent } from './app.component';
 import { AuthModule } from '@book-co/auth';
 
@@ -35,7 +34,6 @@ import { AuthModule } from '@book-co/auth';
     HttpClientModule,
     AuthModule,
   ],
-  providers: [defaultStoreProvider], // https://state-adapt.github.io/angular/docs/angular#defaultstoreprovider
   bootstrap: [AppComponent],
 })
 export class AppModule {}

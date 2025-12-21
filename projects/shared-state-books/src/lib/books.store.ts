@@ -1,12 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import { BooksPageActions } from '@book-co/books-page/actions';
-import { BookModel } from '@book-co/shared-models';
+import { BookModel, isBookModel } from '@book-co/shared-models';
 import { BooksService } from '@book-co/shared-services';
 import { adapt } from '@state-adapt/angular';
-import { getAction } from '@state-adapt/core';
+import { Action, getAction } from '@state-adapt/core';
 import { createEntityState } from '@state-adapt/core/adapters';
-import { Source, getRequestSources, toSource } from '@state-adapt/rxjs';
-import { concatMap, filter, map } from 'rxjs/operators';
+import { getRequestSources } from '@state-adapt/rxjs';
+import { Observable } from 'rxjs';
+import { concatMap, filter, map, tap } from 'rxjs/operators';
 import { State, adapter } from './books.adapter';
 
 export const initialState: State = {
@@ -23,34 +24,32 @@ export class BooksStateService {
     sources: () => {
       const booksService = inject(BooksService);
 
-      // https://state-adapt.github.io/docs/rxjs#getrequestsources
+      // https://state-adapt.github.io/api/rxjs/index/getRequestSources.html
       const booksRequestSources = getRequestSources(
         'books',
         booksService.fetchAll()
       );
 
       const bookCreated$ = BooksPageActions.saveBook$.pipe(
-        filter(({ payload }) => !('id' in payload)),
-        concatMap(({ payload }) => booksService.create(payload)),
-        // https://state-adapt.github.io/docs/rxjs#tosource
-        toSource('bookCreated$')
+        filter((payload) => !('id' in payload)),
+        concatMap((payload) => booksService.create(payload))
       );
 
       const bookUpdated$ = BooksPageActions.saveBook$.pipe(
-        filter(BooksPageActions.isBookModelAction),
+        filter(isBookModel),
         concatMap(
-          ({ payload }) =>
+          (payload) =>
             booksService
               .update(payload.id, payload)
-              .pipe(map((book) => getAction('bookUpdated$', [book.id, book]))) // https://state-adapt.github.io/docs/core#getaction
+              .pipe(map((book) => getAction('bookUpdated$', [book.id, book]))) // https://state-adapt.github.io/api/core/src/getAction.html
         )
       );
 
       const bookDeleted$ = BooksPageActions.deleteBook$.pipe(
-        concatMap(({ payload }) =>
+        concatMap((payload) =>
           booksService
             .delete(payload)
-            // https://state-adapt.github.io/docs/core#getaction
+            // https://state-adapt.github.io/api/core/src/getAction.html
             .pipe(map(() => getAction('bookDeleted$', payload)))
         )
       );
@@ -59,7 +58,7 @@ export class BooksStateService {
         receiveBooks: booksRequestSources.success$,
         receiveError: booksRequestSources.error$,
         addBook: bookCreated$,
-        updateBook: bookUpdated$ as Source<[string, BookModel]>, // https://state-adapt.github.io/docs/rxjs#source
+        updateBook: bookUpdated$ as Observable<Action<[string, BookModel]>>, // https://state-adapt.github.io/api/core/src/Action.html
         removeBooksOne: bookDeleted$,
       };
     },

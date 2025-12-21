@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { AuthStateService } from '@book-co/shared-state-auth';
 import { LoginPageActions } from '@book-co/auth/actions';
+import { AuthStateService } from '@book-co/shared-state-auth';
 
 @Component({
   selector: 'bco-login-page',
