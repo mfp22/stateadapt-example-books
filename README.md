@@ -1,5 +1,9 @@
 # StateAdapt Example - Books
 
+![Book Earnings App Screenshot](app-screenshot.png)
+
+![Book Earnings App State](app-state.png)
+
 This repo showcases some basic state management patterns with [StateAdapt](https://state-adapt.github.io/) and `createEntityAdapter`.
 
 ## Setup
