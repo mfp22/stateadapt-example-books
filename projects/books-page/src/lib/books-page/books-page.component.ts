@@ -10,17 +10,16 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { JsonPipe } from '@angular/common';
 
 @Component({
-  selector: 'bco-books-page',
-  templateUrl: './books-page.component.html',
-  styleUrls: ['./books-page.component.scss'],
-  standalone: true,
-  imports: [
-    MatProgressSpinner,
-    BooksTotalComponent,
-    BooksListComponent,
-    BookDetailComponent,
-    JsonPipe,
-  ],
+    selector: 'bco-books-page',
+    templateUrl: './books-page.component.html',
+    styleUrls: ['./books-page.component.scss'],
+    imports: [
+        MatProgressSpinner,
+        BooksTotalComponent,
+        BooksListComponent,
+        BookDetailComponent,
+        JsonPipe,
+    ]
 })
 export class BooksPageComponent {
   store = inject(BooksStateService).store;

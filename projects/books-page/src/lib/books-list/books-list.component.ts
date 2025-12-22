@@ -17,23 +17,22 @@ import {
 } from '@angular/material/card';
 
 @Component({
-  selector: 'bco-books-list',
-  templateUrl: './books-list.component.html',
-  styleUrls: ['./books-list.component.scss'],
-  standalone: true,
-  imports: [
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    MatButtonToggleGroup,
-    MatButtonToggle,
-    MatIcon,
-    MatCardContent,
-    MatList,
-    MatListItem,
-    BookActionsComponent,
-    CurrencyPipe,
-  ],
+    selector: 'bco-books-list',
+    templateUrl: './books-list.component.html',
+    styleUrls: ['./books-list.component.scss'],
+    imports: [
+        MatCard,
+        MatCardHeader,
+        MatCardTitle,
+        MatButtonToggleGroup,
+        MatButtonToggle,
+        MatIcon,
+        MatCardContent,
+        MatList,
+        MatListItem,
+        BookActionsComponent,
+        CurrencyPipe,
+    ]
 })
 export class BooksListComponent {
   @Input() books: BookModel[] | null = [];

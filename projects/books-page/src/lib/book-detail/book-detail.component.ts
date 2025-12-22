@@ -14,21 +14,20 @@ import {
 } from '@angular/material/card';
 
 @Component({
-  selector: 'bco-book-detail',
-  templateUrl: './book-detail.component.html',
-  styleUrls: ['./book-detail.component.scss'],
-  standalone: true,
-  imports: [
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    ReactiveFormsModule,
-    MatCardContent,
-    MatFormField,
-    MatInput,
-    MatCardActions,
-    MatButton,
-  ],
+    selector: 'bco-book-detail',
+    templateUrl: './book-detail.component.html',
+    styleUrls: ['./book-detail.component.scss'],
+    imports: [
+        MatCard,
+        MatCardHeader,
+        MatCardTitle,
+        ReactiveFormsModule,
+        MatCardContent,
+        MatFormField,
+        MatInput,
+        MatCardActions,
+        MatButton,
+    ]
 })
 export class BookDetailComponent {
   originalBook: BookModel | undefined;

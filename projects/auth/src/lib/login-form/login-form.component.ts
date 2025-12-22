@@ -10,11 +10,10 @@ export interface LoginEvent {
 }
 
 @Component({
-  selector: 'bco-login-form',
-  templateUrl: './login-form.component.html',
-  styleUrls: ['./login-form.component.scss'],
-  standalone: true,
-  imports: [ReactiveFormsModule, MatFormField, MatInput, MatButton],
+    selector: 'bco-login-form',
+    templateUrl: './login-form.component.html',
+    styleUrls: ['./login-form.component.scss'],
+    imports: [ReactiveFormsModule, MatFormField, MatInput, MatButton]
 })
 export class LoginFormComponent {
   @Output() login = new EventEmitter<LoginEvent>();
