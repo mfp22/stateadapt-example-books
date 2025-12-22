@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import * as uuid from 'uuid';
 import { BookModel, BookRequiredProps } from '@book-co/shared-models';
 
@@ -12,7 +12,8 @@ const HEADER = {
   providedIn: 'root',
 })
 export class BooksService {
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
+
 
   fetchAll() {
     return this.http.get<BookModel[]>(BASE_URL);
