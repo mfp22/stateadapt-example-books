@@ -65,5 +65,5 @@
   "nxCloudAccessToken": "NjBhYTg1MjMtZDE1OS00MGVmLTgxZGItOTU1NGQ1MDNmOTJhfHJlYWQtd3JpdGU=",
   "parallel": 1,
   "useInferencePlugins": false,
-  "defaultBase": "master"
+  "defaultBase": "main"
 }
