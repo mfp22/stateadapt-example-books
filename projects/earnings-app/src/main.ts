@@ -1,6 +1,6 @@
 import {
   enableProdMode,
-  // provideExperimentalZonelessChangeDetection,
+  // provideZonelessChangeDetection,
 } from '@angular/core';
 
 import {
@@ -19,7 +19,7 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
   providers: [
-    // provideExperimentalZonelessChangeDetection(),
+    // provideZonelessChangeDetection(),
     provideAnimations(),
     provideRouter([
       {
