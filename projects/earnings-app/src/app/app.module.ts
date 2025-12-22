@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
-import { AuthModule } from '@book-co/auth';
+import { LoginPageComponent, UserDropdownComponent } from '@book-co/auth';
 
 @NgModule({
   declarations: [AppComponent],
@@ -25,8 +25,9 @@ import { AuthModule } from '@book-co/auth';
     RouterModule.forRoot([
       {
         path: 'books',
-        loadChildren: () =>
-          import('@book-co/books-page').then((m) => m.BooksPageModule),
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('@book-co/books-page').then((m) => m.BooksPageComponent),
       },
       {
         path: '',
@@ -35,7 +36,8 @@ import { AuthModule } from '@book-co/auth';
       },
     ]),
     HttpClientModule,
-    AuthModule,
+    LoginPageComponent,
+    UserDropdownComponent,
   ],
   // providers: [ɵprovideZonelessChangeDetection()],
   bootstrap: [AppComponent],
