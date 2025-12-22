@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { BookModel } from '@book-co/shared-models';
 import { BooksListStateService } from './books-list.store';
 import { BookActionsComponent } from '../book-actions/book-actions.component';
-import { NgFor, CurrencyPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { MatList, MatListItem } from '@angular/material/list';
 import { MatIcon } from '@angular/material/icon';
 import {
@@ -30,7 +30,6 @@ import {
     MatIcon,
     MatCardContent,
     MatList,
-    NgFor,
     MatListItem,
     BookActionsComponent,
     CurrencyPipe,

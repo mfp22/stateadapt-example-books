@@ -1,35 +1,49 @@
-<ng-container *ngIf="isLoading(); else loaded">
-  <div class="spinner">
-    <mat-spinner [diameter]="40"></mat-spinner>
+@if (isLoading()) {
+<div class="spinner">
+  <mat-spinner [diameter]="40"></mat-spinner>
+</div>
+} @else { @if (error(); as error) {
+<div class="error" data-test-id="error">
+  <h2>Error</h2>
+  <p>An unexpected error occurred. Please try again.</p>
+  <pre>{{ error | json }}</pre>
+</div>
+} @else {
+<div class="container">
+  <div class="col-50">
+    <bco-books-total [total]="total()"> </bco-books-total>
+    <bco-books-list
+      [books]="booksSorted()"
+      (select)="store.setActiveBookId($event.id)"
+      (delete)="delete$.next($event.id)"
+    ></bco-books-list>
   </div>
-</ng-container>
-<ng-template #loaded>
-  <ng-container *ngIf="error() as error; else books">
-    <div class="error" data-test-id="error">
-      <h2>Error</h2>
-      <p>An unexpected error occurred. Please try again.</p>
-      <pre>{{ error | json }}</pre>
+  <bco-book-detail
+    class="col-50"
+    [book]="currentBook()"
+    (save)="save$.next($event)"
+    (cancel)="store.resetActiveBookId()"
+  >
+  </bco-book-detail>
+</div>
+}
+<ng-template #books>
+  <div class="container">
+    <div class="col-50">
+      <bco-books-total [total]="total()"> </bco-books-total>
+      <bco-books-list
+        [books]="booksSorted()"
+        (select)="store.setActiveBookId($event.id)"
+        (delete)="delete$.next($event.id)"
+      ></bco-books-list>
     </div>
-  </ng-container>
-  <ng-template #books>
-    <div class="container">
-      <div class="col-50">
-        <bco-books-total [total]="total()"> </bco-books-total>
-
-        <bco-books-list
-          [books]="booksSorted()"
-          (select)="store.setActiveBookId($event.id)"
-          (delete)="delete$.next($event.id)"
-        ></bco-books-list>
-      </div>
-
-      <bco-book-detail
-        class="col-50"
-        [book]="currentBook()"
-        (save)="save$.next($event)"
-        (cancel)="store.resetActiveBookId()"
-      >
-      </bco-book-detail>
-    </div>
-  </ng-template>
+    <bco-book-detail
+      class="col-50"
+      [book]="currentBook()"
+      (save)="save$.next($event)"
+      (cancel)="store.resetActiveBookId()"
+    >
+    </bco-book-detail>
+  </div>
 </ng-template>
+}

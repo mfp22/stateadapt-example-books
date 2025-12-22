@@ -29,5 +29,7 @@
       Login
     </button>
   </div>
-  <span class="error" *ngIf="error">{{ error }}</span>
+  @if (error) {
+  <span class="error">{{ error }}</span>
+  }
 </form>

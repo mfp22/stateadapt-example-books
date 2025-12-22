@@ -7,7 +7,7 @@ import { BookDetailComponent } from '../book-detail/book-detail.component';
 import { BooksListComponent } from '../books-list/books-list.component';
 import { BooksTotalComponent } from '../books-total/books-total.component';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { NgIf, JsonPipe } from '@angular/common';
+import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'bco-books-page',
@@ -15,7 +15,6 @@ import { NgIf, JsonPipe } from '@angular/common';
   styleUrls: ['./books-page.component.scss'],
   standalone: true,
   imports: [
-    NgIf,
     MatProgressSpinner,
     BooksTotalComponent,
     BooksListComponent,

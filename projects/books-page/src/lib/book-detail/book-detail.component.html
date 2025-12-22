@@ -2,10 +2,9 @@
   <mat-card-header>
     <mat-card-title>
       <h1>
-        <span *ngIf="originalBook?.id; else prompt"
-          >Editing {{ originalBook?.name }}</span
-        >
-        <ng-template #prompt>Create Book</ng-template>
+        @if (originalBook?.id) {
+        <span>Editing {{ originalBook?.name }}</span>
+        } @else { Create Book }
       </h1>
     </mat-card-title>
   </mat-card-header>

@@ -11,16 +11,17 @@
   <mat-sidenav #sidenav mode="side" class="app-sidenav">
     <bco-user-dropdown></bco-user-dropdown>
     <nav>
+      @for (link of links; track link) {
       <a
         mat-button
         class="nav-link"
-        *ngFor="let link of links"
         [routerLink]="link.path"
         routerLinkActive="active"
       >
         <mat-icon>{{ link.icon }}</mat-icon>
         {{ link.label }}
       </a>
+      }
     </nav>
   </mat-sidenav>
 

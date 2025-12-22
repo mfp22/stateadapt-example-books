@@ -1,6 +1,5 @@
 import { Component, Output, EventEmitter, Input } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
 import { MatButton } from '@angular/material/button';
 import { MatInput } from '@angular/material/input';
 import { MatFormField } from '@angular/material/form-field';
@@ -15,7 +14,7 @@ export interface LoginEvent {
   templateUrl: './login-form.component.html',
   styleUrls: ['./login-form.component.scss'],
   standalone: true,
-  imports: [ReactiveFormsModule, MatFormField, MatInput, MatButton, NgIf],
+  imports: [ReactiveFormsModule, MatFormField, MatInput, MatButton],
 })
 export class LoginFormComponent {
   @Output() login = new EventEmitter<LoginEvent>();
