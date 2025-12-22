@@ -5,7 +5,7 @@
   "scripts": {
     "ng": "nx",
     "nx": "nx",
-    "start": "ng serve earnings-app",
+    "start": "nx serve earnings-app",
     "backend": "nx run earnings-app:backend",
     "build": "ng build",
     "test": "nx e2e earnings-app-e2e",
@@ -55,6 +55,7 @@
     "@angular-eslint/eslint-plugin": "20.7.0",
     "@angular-eslint/eslint-plugin-template": "20.7.0",
     "@angular-eslint/template-parser": "20.7.0",
+    "@angular/build": "20.3.9",
     "@angular/cli": "~20.3.0",
     "@angular/compiler-cli": "20.3.9",
     "@angular/language-service": "20.3.9",
