@@ -20,7 +20,8 @@
       "outputs": ["{workspaceRoot}/coverage/projects/shared-state-books"],
       "options": {
         "jestConfig": "projects/shared-state-books/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "projects/shared-state-books/tsconfig.spec.json"
       }
     }
   }

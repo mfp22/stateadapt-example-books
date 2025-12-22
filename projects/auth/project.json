@@ -4,21 +4,21 @@
   "projectType": "library",
   "sourceRoot": "projects/auth/src",
   "prefix": "book-co",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",
       "outputs": ["{workspaceRoot}/dist/projects/auth"],
       "options": {
         "project": "projects/auth/ng-package.json",
-        "updateBuildableProjectDepsInPackageJson": true
+        "updateBuildableProjectDepsInPackageJson": true,
+        "tsConfig": "projects/auth/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
           "tsConfig": "projects/auth/tsconfig.lib.prod.json"
         },
-        "development": {
-          "tsConfig": "projects/auth/tsconfig.lib.json"
-        }
+        "development": {}
       },
       "defaultConfiguration": "production"
     },
@@ -33,6 +33,5 @@
         ]
       }
     }
-  },
-  "tags": []
+  }
 }

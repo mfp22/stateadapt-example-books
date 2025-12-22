@@ -20,7 +20,8 @@
       "outputs": ["{workspaceRoot}/coverage/projects/books-page"],
       "options": {
         "jestConfig": "projects/books-page/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "projects/books-page/tsconfig.spec.json"
       }
     }
   }

@@ -4,21 +4,21 @@
   "projectType": "library",
   "sourceRoot": "projects/shared-state-auth/src",
   "prefix": "book-co",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",
       "outputs": ["{workspaceRoot}/dist/projects/shared-state-auth"],
       "options": {
         "project": "projects/shared-state-auth/ng-package.json",
-        "updateBuildableProjectDepsInPackageJson": true
+        "updateBuildableProjectDepsInPackageJson": true,
+        "tsConfig": "projects/shared-state-auth/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
           "tsConfig": "projects/shared-state-auth/tsconfig.lib.prod.json"
         },
-        "development": {
-          "tsConfig": "projects/shared-state-auth/tsconfig.lib.json"
-        }
+        "development": {}
       },
       "defaultConfiguration": "production"
     },
@@ -31,6 +31,5 @@
         ]
       }
     }
-  },
-  "tags": []
+  }
 }
