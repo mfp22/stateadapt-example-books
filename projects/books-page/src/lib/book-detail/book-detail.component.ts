@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, output } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BookModel } from '@book-co/shared-models';
 import { MatButton } from '@angular/material/button';
@@ -14,25 +14,25 @@ import {
 } from '@angular/material/card';
 
 @Component({
-    selector: 'bco-book-detail',
-    templateUrl: './book-detail.component.html',
-    styleUrls: ['./book-detail.component.scss'],
-    imports: [
-        MatCard,
-        MatCardHeader,
-        MatCardTitle,
-        ReactiveFormsModule,
-        MatCardContent,
-        MatFormField,
-        MatInput,
-        MatCardActions,
-        MatButton,
-    ]
+  selector: 'bco-book-detail',
+  templateUrl: './book-detail.component.html',
+  styleUrls: ['./book-detail.component.scss'],
+  imports: [
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    ReactiveFormsModule,
+    MatCardContent,
+    MatFormField,
+    MatInput,
+    MatCardActions,
+    MatButton,
+  ],
 })
 export class BookDetailComponent {
   originalBook: BookModel | undefined;
-  @Output() save = new EventEmitter();
-  @Output() cancel = new EventEmitter();
+  readonly save = output<BookModel>();
+  readonly cancel = output();
 
   bookForm = new FormGroup({
     name: new FormControl(''),

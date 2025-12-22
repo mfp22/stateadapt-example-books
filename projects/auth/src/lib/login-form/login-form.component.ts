@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatInput } from '@angular/material/input';
@@ -16,7 +16,7 @@ export interface LoginEvent {
     imports: [ReactiveFormsModule, MatFormField, MatInput, MatButton]
 })
 export class LoginFormComponent {
-  @Output() login = new EventEmitter<LoginEvent>();
+  readonly login = output<LoginEvent>();
   readonly error = input<string | null>(null);
 
   formGroup = new FormGroup({
