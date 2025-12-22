@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import {
   MatCard,
@@ -14,5 +14,5 @@ import {
     imports: [MatCard, MatCardHeader, MatCardTitle, MatCardContent, CurrencyPipe]
 })
 export class BooksTotalComponent {
-  @Input() total: number | null = 0;
+  readonly total = input<number | null>(0);
 }

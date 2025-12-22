@@ -29,7 +29,7 @@
       Login
     </button>
   </div>
-  @if (error) {
-  <span class="error">{{ error }}</span>
+  @if (error()) {
+  <span class="error">{{ error() }}</span>
   }
 </form>

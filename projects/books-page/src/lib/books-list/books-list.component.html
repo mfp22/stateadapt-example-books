@@ -35,7 +35,7 @@
 
   <mat-card-content>
     <mat-list>
-      @for (book of books; track book) {
+      @for (book of books(); track book) {
       <mat-list-item [attr.data-test-id]="'book-' + book.id">
         <div class="book-list-item">
           <h3 mat-line>{{ book.name }}</h3>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Output, inject, input } from '@angular/core';
 import { BookModel } from '@book-co/shared-models';
 import { BooksListStateService } from './books-list.store';
 import { BookActionsComponent } from '../book-actions/book-actions.component';
@@ -35,7 +35,7 @@ import {
     ]
 })
 export class BooksListComponent {
-  @Input() books: BookModel[] | null = [];
+  readonly books = input<BookModel[] | null>([]);
   @Output() select = new EventEmitter();
   @Output() delete = new EventEmitter();
   store = inject(BooksListStateService).store;

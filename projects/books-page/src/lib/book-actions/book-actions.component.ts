@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Output, input } from '@angular/core';
 import { MatMenuTrigger, MatMenu, MatMenuItem } from '@angular/material/menu';
 import { MatIcon } from '@angular/material/icon';
 import { MatIconButton } from '@angular/material/button';
@@ -10,7 +10,7 @@ import { MatIconButton } from '@angular/material/button';
     imports: [MatIconButton, MatIcon, MatMenuTrigger, MatMenu, MatMenuItem]
 })
 export class BookActionsComponent {
-  @Input() isOnSmallDevice: boolean | null = false;
+  readonly isOnSmallDevice = input<boolean | null>(false);
   @Output() delete = new EventEmitter();
   @Output() select = new EventEmitter();
 }
