@@ -1,19 +1,17 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-
-import { environment } from './environments/environment';
-import { AppComponent } from './app/app.component';
 import {
-  withInterceptorsFromDi,
+  enableProdMode,
+  // ɵprovideZonelessChangeDetection
+} from '@angular/core';
+
+import {
   provideHttpClient,
+  withInterceptorsFromDi,
 } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
-import { MatIconModule } from '@angular/material/icon';
-import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatButtonModule } from '@angular/material/button';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
-import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { AppComponent } from './app/app.component';
+import { environment } from './environments/environment';
 
 if (environment.production) {
   enableProdMode();
@@ -21,13 +19,7 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
   providers: [
-    importProvidersFrom(
-      BrowserModule,
-      MatButtonModule,
-      MatToolbarModule,
-      MatSidenavModule,
-      MatIconModule
-    ),
+    // ɵprovideZonelessChangeDetection(),
     provideAnimations(),
     provideRouter([
       {
