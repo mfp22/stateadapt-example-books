@@ -8,21 +8,21 @@ import { MatMiniFabButton, MatAnchor } from '@angular/material/button';
 import { MatToolbar } from '@angular/material/toolbar';
 
 @Component({
-    selector: 'book-co-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
-    imports: [
-        MatToolbar,
-        MatMiniFabButton,
-        MatIcon,
-        MatSidenavContainer,
-        MatSidenav,
-        UserDropdownComponent,
-        MatAnchor,
-        RouterLinkActive,
-        RouterLink,
-        LoginPageComponent,
-    ]
+  selector: 'book-co-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.scss'],
+  imports: [
+    MatToolbar,
+    MatMiniFabButton,
+    MatIcon,
+    MatSidenavContainer,
+    MatSidenav,
+    UserDropdownComponent,
+    MatAnchor,
+    RouterLinkActive,
+    RouterLink,
+    LoginPageComponent,
+  ],
 })
 export class AppComponent {
   title = 'Book Earnings';

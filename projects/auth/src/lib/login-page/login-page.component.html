@@ -1,16 +1,15 @@
 @if (gettingStatus()) {
 <div class="spinner">
-  <mat-spinner color="primary" [diameter]="40"></mat-spinner>
+  <mat-spinner color="primary" [diameter]="40" />
 </div>
 } @else { @if (user()) {
-<router-outlet></router-outlet>
+<router-outlet />
 } @else {
 <div style="display: flex; justify-content: center; margin-top: 80px">
   <mat-card style="height: fit-content">
-    <bco-login-form
-      [error]="error()"
+    <bco-login-form [error]="error()"
       (login)="login$.next($event)"
-    ></bco-login-form>
+     />
   </mat-card>
 </div>
 } }

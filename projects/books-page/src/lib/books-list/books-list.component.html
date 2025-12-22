@@ -40,11 +40,10 @@
         <div class="book-list-item">
           <h3 mat-line>{{ book.name }}</h3>
           <p mat-line>{{ book.earnings | currency }}</p>
-          <bco-book-actions
-            [isOnSmallDevice]="false"
+          <bco-book-actions [isOnSmallDevice]="false"
             (select)="select.emit(book)"
             (delete)="delete.emit(book)"
-          ></bco-book-actions>
+           />
         </div>
       </mat-list-item>
       }

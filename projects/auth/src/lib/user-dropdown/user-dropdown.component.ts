@@ -5,10 +5,10 @@ import { MatIcon } from '@angular/material/icon';
 import { MatIconButton } from '@angular/material/button';
 
 @Component({
-    selector: 'bco-user-dropdown',
-    templateUrl: './user-dropdown.component.html',
-    styleUrls: ['./user-dropdown.component.scss'],
-    imports: [MatIconButton, MatIcon]
+  selector: 'bco-user-dropdown',
+  templateUrl: './user-dropdown.component.html',
+  styleUrls: ['./user-dropdown.component.scss'],
+  imports: [MatIconButton, MatIcon],
 })
 export class UserDropdownComponent {
   store = inject(AuthStateService).store;

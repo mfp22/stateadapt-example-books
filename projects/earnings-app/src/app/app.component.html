@@ -9,7 +9,7 @@
 
 <mat-sidenav-container>
   <mat-sidenav #sidenav mode="side" class="app-sidenav">
-    <bco-user-dropdown></bco-user-dropdown>
+    <bco-user-dropdown />
     <nav>
       @for (link of links; track link) {
       <a
@@ -26,6 +26,6 @@
   </mat-sidenav>
 
   <div class="app-content">
-    <bco-login-page></bco-login-page>
+    <bco-login-page />
   </div>
 </mat-sidenav-container>

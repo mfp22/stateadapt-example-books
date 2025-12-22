@@ -1,6 +1,6 @@
 @if (isLoading()) {
 <div class="spinner">
-  <mat-spinner [diameter]="40"></mat-spinner>
+  <mat-spinner [diameter]="40" />
 </div>
 } @else { @if (error(); as error) {
 <div class="error" data-test-id="error">
@@ -11,39 +11,33 @@
 } @else {
 <div class="container">
   <div class="col-50">
-    <bco-books-total [total]="total()"> </bco-books-total>
-    <bco-books-list
-      [books]="booksSorted()"
+    <bco-books-total [total]="total()" />
+    <bco-books-list [books]="booksSorted()"
       (select)="store.setActiveBookId($event.id)"
       (delete)="delete$.next($event.id)"
-    ></bco-books-list>
+     />
   </div>
-  <bco-book-detail
-    class="col-50"
+  <bco-book-detail class="col-50"
     [book]="currentBook()"
     (save)="save$.next($event)"
     (cancel)="store.resetActiveBookId()"
-  >
-  </bco-book-detail>
+   />
 </div>
 }
 <ng-template #books>
   <div class="container">
     <div class="col-50">
-      <bco-books-total [total]="total()"> </bco-books-total>
-      <bco-books-list
-        [books]="booksSorted()"
+      <bco-books-total [total]="total()" />
+      <bco-books-list [books]="booksSorted()"
         (select)="store.setActiveBookId($event.id)"
         (delete)="delete$.next($event.id)"
-      ></bco-books-list>
+       />
     </div>
-    <bco-book-detail
-      class="col-50"
+    <bco-book-detail class="col-50"
       [book]="currentBook()"
       (save)="save$.next($event)"
       (cancel)="store.resetActiveBookId()"
-    >
-    </bco-book-detail>
+     />
   </div>
 </ng-template>
 }

@@ -14,7 +14,6 @@ const HEADER = {
 export class BooksService {
   private http = inject(HttpClient);
 
-
   fetchAll() {
     return this.http.get<BookModel[]>(BASE_URL);
   }

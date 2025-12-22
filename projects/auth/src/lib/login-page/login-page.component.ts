@@ -7,10 +7,10 @@ import { RouterOutlet } from '@angular/router';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
-    selector: 'bco-login-page',
-    templateUrl: './login-page.component.html',
-    styleUrls: ['./login-page.component.scss'],
-    imports: [MatProgressSpinner, RouterOutlet, MatCard, LoginFormComponent]
+  selector: 'bco-login-page',
+  templateUrl: './login-page.component.html',
+  styleUrls: ['./login-page.component.scss'],
+  imports: [MatProgressSpinner, RouterOutlet, MatCard, LoginFormComponent],
 })
 export class LoginPageComponent {
   store = inject(AuthStateService).store;
