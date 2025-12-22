@@ -31,8 +31,6 @@ import { BookActionsComponent } from './book-actions/book-actions.component';
     MatListModule,
     MatMenuModule,
     MatProgressSpinnerModule,
-  ],
-  declarations: [
     BookDetailComponent,
     BooksListComponent,
     BooksPageComponent,

@@ -3,11 +3,25 @@ import { BooksPageActions } from '@book-co/books-page/actions';
 import { sortBooks } from '@book-co/shared-models';
 import { BooksStateService } from '@book-co/shared-state-books';
 import { BooksListStateService } from '../books-list/books-list.store';
+import { BookDetailComponent } from '../book-detail/book-detail.component';
+import { BooksListComponent } from '../books-list/books-list.component';
+import { BooksTotalComponent } from '../books-total/books-total.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { NgIf, JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'bco-books-page',
   templateUrl: './books-page.component.html',
   styleUrls: ['./books-page.component.scss'],
+  standalone: true,
+  imports: [
+    NgIf,
+    MatProgressSpinner,
+    BooksTotalComponent,
+    BooksListComponent,
+    BookDetailComponent,
+    JsonPipe,
+  ],
 })
 export class BooksPageComponent {
   store = inject(BooksStateService).store;

@@ -23,8 +23,10 @@ import { MatCardModule } from '@angular/material/card';
     MatProgressSpinnerModule,
     MatInputModule,
     MatCardModule,
+    UserDropdownComponent,
+    LoginFormComponent,
+    LoginPageComponent,
   ],
-  declarations: [UserDropdownComponent, LoginFormComponent, LoginPageComponent],
   exports: [UserDropdownComponent, LoginPageComponent],
 })
 export class AuthModule {}

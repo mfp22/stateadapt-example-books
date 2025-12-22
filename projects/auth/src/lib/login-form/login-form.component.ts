@@ -1,5 +1,9 @@
 import { Component, Output, EventEmitter, Input } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { NgIf } from '@angular/common';
+import { MatButton } from '@angular/material/button';
+import { MatInput } from '@angular/material/input';
+import { MatFormField } from '@angular/material/form-field';
 
 export interface LoginEvent {
   username: string;
@@ -10,6 +14,8 @@ export interface LoginEvent {
   selector: 'bco-login-form',
   templateUrl: './login-form.component.html',
   styleUrls: ['./login-form.component.scss'],
+  standalone: true,
+  imports: [ReactiveFormsModule, MatFormField, MatInput, MatButton, NgIf],
 })
 export class LoginFormComponent {
   @Output() login = new EventEmitter<LoginEvent>();

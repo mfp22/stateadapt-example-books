@@ -1,11 +1,40 @@
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { BookModel } from '@book-co/shared-models';
 import { BooksListStateService } from './books-list.store';
+import { BookActionsComponent } from '../book-actions/book-actions.component';
+import { NgFor, CurrencyPipe } from '@angular/common';
+import { MatList, MatListItem } from '@angular/material/list';
+import { MatIcon } from '@angular/material/icon';
+import {
+  MatButtonToggleGroup,
+  MatButtonToggle,
+} from '@angular/material/button-toggle';
+import {
+  MatCard,
+  MatCardHeader,
+  MatCardTitle,
+  MatCardContent,
+} from '@angular/material/card';
 
 @Component({
   selector: 'bco-books-list',
   templateUrl: './books-list.component.html',
   styleUrls: ['./books-list.component.scss'],
+  standalone: true,
+  imports: [
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatButtonToggleGroup,
+    MatButtonToggle,
+    MatIcon,
+    MatCardContent,
+    MatList,
+    NgFor,
+    MatListItem,
+    BookActionsComponent,
+    CurrencyPipe,
+  ],
 })
 export class BooksListComponent {
   @Input() books: BookModel[] | null = [];
