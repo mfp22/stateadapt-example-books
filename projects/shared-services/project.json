@@ -6,7 +6,7 @@
   "prefix": "book-co",
   "targets": {
     "lint": {
-      "executor": "@nrwl/linter:eslint",
+      "executor": "@nx/eslint:lint",
       "options": {
         "lintFilePatterns": [
           "projects/shared-services/src/**/*.ts",
