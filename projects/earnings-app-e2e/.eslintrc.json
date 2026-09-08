@@ -4,7 +4,12 @@
   "overrides": [
     {
       "files": ["*.ts", "*.tsx", "*.js", "*.jsx"],
-      "rules": {}
+      "parserOptions": {
+        "project": ["projects/earnings-app-e2e/tsconfig.json"]
+      },
+      "rules": {
+        "@state-adapt/spaghetti/no-spaghetti": "off"
+      }
     }
   ]
 }
