@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import * as uuid from 'uuid';
 import { BookModel, BookRequiredProps } from '@book-co/shared-models';
 
-const BASE_URL = 'http://localhost:3000/books';
+const BASE_URL = 'http://localhost:43187/books';
 const HEADER = {
   headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
 };

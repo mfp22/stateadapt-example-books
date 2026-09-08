@@ -104,7 +104,7 @@ describe('Books Page', () => {
   });
 
   it('should gracefully show an error message when loading the books fails', () => {
-    cy.intercept('http://localhost:3000/books', { forceNetworkError: true }).as(
+    cy.intercept('http://localhost:43187/books', { forceNetworkError: true }).as(
       'failed'
     );
     cy.wait('@failed');

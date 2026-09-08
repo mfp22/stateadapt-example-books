@@ -100,7 +100,7 @@
       "executor": "nx:run-commands",
       "outputs": [],
       "options": {
-        "command": "json-server db.json --host :: --watch"
+        "command": "json-server db.json --host :: --port 43187 --watch"
       }
     }
   }
