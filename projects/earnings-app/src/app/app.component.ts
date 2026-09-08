@@ -7,6 +7,10 @@ import { MatIcon } from '@angular/material/icon';
 import { MatMiniFabButton, MatAnchor } from '@angular/material/button';
 import { MatToolbar } from '@angular/material/toolbar';
 
+function doThing() {
+  console.log('asdf');
+}
+
 @Component({
   selector: 'book-co-root',
   templateUrl: './app.component.html',
@@ -27,4 +31,14 @@ import { MatToolbar } from '@angular/material/toolbar';
 export class AppComponent {
   title = 'Book Earnings';
   links = [{ path: '/books', icon: 'book', label: 'Books' }];
+  doThing2 = doThing;
+  a = 1;
+  constructor() {
+    this.a = 4;
+  }
+
+  doStuff() {
+    this.doThing2();
+    this.a++;
+  }
 }
